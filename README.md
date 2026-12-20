@@ -31,7 +31,7 @@
 <script>
 'use strict';
 // После настройки Mini App укажи её ссылку, например https://t.me/my_bot/antispam
-const APP_LINK = '';
+const APP_LINK = 'https://kasstra666-bot.github.io/Vekgame1.github.io/';
 const tg = window.Telegram?.WebApp;
 const insideTelegram = Boolean(tg?.initData);
 if (insideTelegram) { tg.ready(); tg.expand(); }
