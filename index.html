@@ -1,138 +1,90 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10111b">
-<title>Антиспам — мини-игра</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><title>VEK GAMES — NEON DISTRICT</title>
 <style>
-:root{color-scheme:dark;--bg:#10111b;--panel:#1a1d2e;--text:#f7f7ff;--muted:#b9bdd6;--cyan:#78f2d0;--red:#ff91a8;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 0,#252755,transparent 56%),var(--bg);color:var(--text);display:grid;place-items:center;padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}main{width:min(100%,420px)}header{margin:0 0 16px}.tag{color:var(--cyan);font-weight:800;letter-spacing:.14em;font-size:.72rem}h1{font-size:clamp(2rem,9vw,3.1rem);margin:2px 0 6px;line-height:1}p{margin:0;color:var(--muted);line-height:1.4}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 8px}.stat{background:var(--panel);padding:7px;text-align:center;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:.72rem}.stat strong{font-size:1.25rem;font-variant-numeric:tabular-nums}.bar{height:5px;background:#303450;border-radius:9px;overflow:hidden;margin:0 0 9px}.bar span{height:100%;display:block;transform-origin:left;background:var(--cyan)}.stage{position:relative}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid white;outline-offset:2px}.tile{border:1px solid #38405d;border-radius:14px;background:var(--panel);min-height:clamp(59px,14dvh,86px);display:grid;place-content:center;gap:3px;justify-items:center;padding:4px;user-select:none}.tile.good{border-color:#51d7b9;background:#163b39}.tile .emoji{font-size:1.45rem;line-height:1}.tile small{color:var(--muted);font-size:.72rem;white-space:nowrap}.tile.good small{color:var(--cyan);font-weight:750}.tile:active:not(:disabled){transform:scale(.96)}.overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;gap:9px;padding:12px;background:#171a2cf5;border:1px solid #41476b;border-radius:16px}.overlay[hidden],button[hidden]{display:none}.overlay h2{margin:0;font-size:1.45rem}.action{border:0;border-radius:11px;background:var(--cyan);color:#102725;font-weight:800;padding:9px 16px;min-height:44px}.secondary{background:#303654;color:var(--text)}.status{min-height:1.5em;margin:8px 0 0;text-align:center;font-size:.86rem}.status.bad{color:var(--red)}.status.good{color:var(--cyan)}.note{font-size:.72rem;text-align:center;margin-top:5px}
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#263851;--cyan:#53f5e5;--pink:#ff4fc8;--gold:#ffd36e;--muted:#9aabc2;--white:#eef8ff;font-family:Inter,system-ui,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#162b47 0,transparent 40%),radial-gradient(ellipse at 90% 15%,#321b48 0,transparent 34%),var(--bg);color:var(--white);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.shell{width:min(1120px,100%);margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{font-weight:1000;letter-spacing:.18em;color:var(--cyan);font-size:1rem}.brand span{color:var(--pink)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:.78rem}.hero{padding:clamp(24px,6vw,64px);border:1px solid #34506a;border-radius:24px;background:linear-gradient(120deg,#102337ee,#171329e8);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #53f5e522;border-radius:50%;right:-40px;top:-100px;box-shadow:0 0 0 30px #53f5e508,0 0 0 60px #53f5e505}.eyebrow{color:var(--cyan);font-size:.72rem;letter-spacing:.2em;font-weight:900}.hero h1{font-size:clamp(2.4rem,9vw,5.8rem);line-height:.92;letter-spacing:-.06em;margin:14px 0}.hero h1 span{color:var(--pink);text-shadow:0 0 28px #ff4fc855}.hero p{color:#b7c7d8;max-width:560px;line-height:1.65}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border:1px solid #3c6477;background:#122b3b;padding:12px 17px;border-radius:12px;font-weight:800}.btn.primary{background:var(--cyan);color:#07151b;border-color:var(--cyan);box-shadow:0 0 24px #53f5e522}.btn.pink{border-color:#85456e;background:#351a36}.btn:active{transform:translateY(1px)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.gamecard{border:1px solid var(--line);background:#101a2b;border-radius:18px;padding:20px;min-height:190px;display:flex;flex-direction:column;align-items:flex-start}.gamecard .symbol{font-size:2rem}.gamecard h2{margin:12px 0 5px}.gamecard p{color:var(--muted);font-size:.9rem;line-height:1.5;margin:0 0 18px}.gamecard .btn{margin-top:auto}.screen{display:none}.screen.active{display:block}.barhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 18px}.barhead h2{font-size:clamp(1.6rem,5vw,2.5rem);margin:0}.muted{color:var(--muted)}.game-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:16px}.panel{background:#101a2bed;border:1px solid var(--line);border-radius:17px;padding:18px}.panel h3{margin:0 0 14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat{background:#0b1321;border:1px solid #1d3048;border-radius:12px;padding:10px;text-align:center}.stat small{display:block;color:var(--muted);font-size:.72rem}.stat strong{font-size:1.25rem}.world{min-height:300px;border-radius:14px;padding:20px;background:linear-gradient(145deg,#102d3a,#14192d 55%,#30172f);border:1px solid #35516a;position:relative;overflow:hidden}.world:after{content:"";position:absolute;inset:auto 0 0;height:35%;background:repeating-linear-gradient(90deg,transparent 0 28px,#55f5e50b 29px 30px),linear-gradient(0deg,#080e1bd9,transparent);pointer-events:none}.world .scene{font-size:4rem;filter:drop-shadow(0 0 18px #53f5e566)}.world h3{font-size:1.5rem;margin:10px 0 4px}.world p{color:#b5c7d8;max-width:520px;line-height:1.5}.locations{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.loc{border:1px solid var(--line);border-radius:12px;background:#0c1524;padding:12px 8px;text-align:center}.loc b{display:block;margin:5px 0 2px}.loc small{color:var(--muted)}.loc.selected{border-color:var(--cyan);background:#102a32}.enemy{display:flex;justify-content:space-between;align-items:center;background:#0b1422;border:1px solid #30435a;padding:12px;border-radius:12px;margin:10px 0}.health{height:8px;background:#30364b;border-radius:9px;overflow:hidden;margin:6px 0}.health i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),#ff9868)}.log{min-height:70px;color:#b9c9dc;font-size:.88rem;line-height:1.55}.inventory{display:grid;grid-template-columns:1fr 1fr;gap:8px}.slot{border:1px dashed #3b526b;border-radius:11px;padding:10px;min-height:64px;background:#0c1524}.slot small{display:block;color:var(--muted);font-size:.7rem}.slot b{font-size:.88rem}.avatar-wrap{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center}.avatar{height:190px;border-radius:14px;background:radial-gradient(circle at 50% 30%,#29495b,#10182a 70%);display:grid;place-items:center;position:relative;overflow:hidden}.person{font-size:6rem;filter:drop-shadow(0 0 14px #53f5e577)}.avatar .glow{position:absolute;inset:auto 15% 14px;height:10px;background:var(--cyan);filter:blur(16px)}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:.78rem;color:var(--muted)}input,select{width:100%;background:#091321;color:var(--white);border:1px solid #30465e;border-radius:9px;padding:10px}.items{display:grid;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0b1422;border:1px solid #253b54;border-radius:11px;padding:10px}.item small{display:block;color:var(--muted)}.item button{border:1px solid #426071;background:#132a39;border-radius:8px;padding:7px 9px;font-size:.78rem}.item button:disabled{opacity:.4}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tab{border:1px solid var(--line);background:#0d1726;border-radius:9px;padding:8px 11px}.tab.active{border-color:var(--cyan);color:var(--cyan)}.note{font-size:.78rem;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:760px){.game-layout{grid-template-columns:1fr}.avatar-wrap{grid-template-columns:110px 1fr}.avatar{height:160px}.person{font-size:5rem}.locations{grid-template-columns:1fr 1fr 1fr}.panel{padding:14px}}@media(max-width:390px){.locations{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:7px 3px}}
+/* AntiSpam */
+.spam-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.spam-tile{border:1px solid #38405d;border-radius:12px;background:#0d1727;min-height:75px;display:grid;place-content:center;gap:3px;justify-items:center}.spam-tile.good{border-color:#51d7b9;background:#163b39}.spam-tile span{font-size:1.5rem}.spam-tile small{font-size:.72rem;color:var(--muted)}.overlay{background:#0a1322;border:1px solid #3b536a;border-radius:13px;padding:16px;margin-bottom:12px}
 </style>
 </head>
-<body>
-<main>
-<header><div class="tag">20 СЕКУНД НА РАУНД</div><h1>Антиспам</h1><p>Лови сообщения от друзей. Розыгрыши, фейковые призы и «заработок» пропускай.</p></header>
-<div class="stats"><div class="stat"><small>Секунды</small><strong id="time">20</strong></div><div class="stat"><small>Очки</small><strong id="score">0</strong></div><div class="stat"><small>Рекорд</small><strong id="best">0</strong></div></div>
-<div class="bar" aria-hidden="true"><span id="progress"></span></div>
-<div class="stage">
-<div class="grid" id="grid" role="group" aria-label="Игровое поле"></div>
-<section class="overlay" id="overlay" aria-labelledby="title">
-<h2 id="title">Разгребём личку?</h2>
-<p id="summary">Жми плитку «Друг». Три попадания подряд — бонус. Спам: −2 очка и сброс серии.</p>
-<button type="button" class="action" id="play">Играть</button>
-<button type="button" class="action secondary" id="share" hidden>Поделиться результатом</button>
+<body><div class="shell">
+<header class="top"><div class="brand">VEK<span>/</span>GAMES</div><div class="pill">ARCADE + RPG · ONLINE</div></header>
+<section id="home" class="screen active">
+<div class="hero"><div class="eyebrow">НОВАЯ ЭРА НАЧИНАЕТСЯ СЕЙЧАС</div><h1>PLAY THE<br><span>FUTURE.</span></h1><p>Две игры в одном месте. Проверь реакцию в «Антиспаме» или погрузись в неоновый мегаполис, где каждое решение меняет твою историю.</p><div class="actions"><button class="btn primary" onclick="show('rpg')">Запустить NEON DISTRICT ↗</button><button class="btn" onclick="show('spam')">Играть в Антиспам</button></div></div>
+<div class="cards"><article class="gamecard"><div class="symbol">🌆</div><h2>NEON DISTRICT</h2><p>Киберпанк-RPG: создай героя, исследуй районы, сражайся с бандами, собирай экипировку и прокачивайся.</p><button class="btn primary" onclick="show('rpg')">Войти в город</button></article><article class="gamecard"><div class="symbol">📨</div><h2>Антиспам</h2><p>20 секунд на раунд. Находи сообщения друзей, избегай фейковых розыгрышей и побей свой рекорд.</p><button class="btn" onclick="show('spam')">Начать раунд</button></article></div>
+</section>
+<section id="rpg" class="screen">
+<div class="barhead"><div><div class="eyebrow">NEON DISTRICT / СЕЗОН 01</div><h2>Последний сигнал</h2></div><button class="btn" onclick="show('home')">← Меню</button></div>
+<div class="stats"><div class="stat"><small>Уровень</small><strong id="level">1</strong></div><div class="stat"><small>Здоровье</small><strong id="hp">100/100</strong></div><div class="stat"><small>Кредиты</small><strong id="credits">40 ¢</strong></div></div>
+<div class="game-layout"><div class="panel">
+<div class="world"><div class="eyebrow" id="districtTag">СЕКТОР 07 · НИЖНИЙ ГОРОД</div><div class="scene" id="scene">🌃</div><h3 id="placeTitle">Неоновые улицы</h3><p id="placeDesc">Дождь смывает рекламу с разбитых витрин. В переулке замечена банда «Пепельные».</p><div class="actions"><button class="btn primary" id="explore">Исследовать</button><button class="btn pink" id="fight">В бой</button><button class="btn" id="rest">Отдохнуть · 10 ¢</button></div></div>
+<div class="locations"><button class="loc selected" data-place="street">🌃<b>Улицы</b><small>Безопасная зона</small></button><button class="loc" data-place="lab">🧬<b>Лаборатория</b><small>Опасность: средняя</small></button><button class="loc" data-place="dock">⚓<b>Док 9</b><small>Опасность: высокая</small></button></div>
+<div class="panel" style="margin-top:12px"><h3>События района</h3><div class="log" id="log" aria-live="polite">Система подключена. Выбери район и отправляйся на задание.</div></div>
+</div><aside class="panel"><h3>Оперативная сводка</h3><div class="avatar-wrap"><div class="avatar"><div class="person" id="avatarFace">🧑🏻‍🚀</div><div class="glow"></div></div><div><div class="eyebrow">АГЕНТ</div><h3 id="heroName" style="margin:5px 0">Новый агент</h3><div class="note" id="heroMeta">Кибер-оперативник</div><button class="btn" style="margin-top:12px;padding:8px 10px" onclick="openTab('character')">Редактор героя</button></div></div>
+<div class="tabs"><button class="tab active" data-tab="gear" onclick="openTab('gear')">Экипировка</button><button class="tab" data-tab="bag" onclick="openTab('bag')">Рюкзак</button><button class="tab" data-tab="character" onclick="openTab('character')">Персонаж</button></div>
+<div id="gear" class="tabpane"><div class="inventory" id="slots"></div></div>
+<div id="bag" class="tabpane hidden"><div class="items" id="bagItems"></div></div>
+<div id="character" class="tabpane hidden"><div class="field"><label>Имя персонажа</label><input id="nameInput" maxlength="18" placeholder="Например, Nova"></div><div class="field"><label>Внешность</label><select id="faceInput"><option value="🧑🏻‍🚀">Кибер-рейдер</option><option value="👩🏽‍🚀">Ночная охотница</option><option value="🧑🏿‍💻">Уличный хакер</option><option value="🦹🏻">Теневой агент</option><option value="🤖">Андроид</option></select></div><div class="field"><label>Цвет подсветки</label><select id="colorInput"><option value="#53f5e5">Неоновый циан</option><option value="#ff4fc8">Магента</option><option value="#ffd36e">Золото</option><option value="#9c8cff">Фиолетовый</option></select></div><button class="btn primary" id="saveCharacter">Сохранить образ</button></div>
+</aside></div>
+<div class="panel" style="margin-top:16px"><h3>Снаряжение на продажу</h3><p class="note">Покупай предметы за кредиты, затем надевай их из рюкзака.</p><div class="items" id="shop"></div></div>
+</section>
+<section id="spam" class="screen">
+<div class="barhead"><div><div class="eyebrow">ARCADE / 20 SEC CHALLENGE</div><h2>Антиспам</h2></div><button class="btn" onclick="show('home')">← Меню</button></div>
+<div class="panel"><p class="muted">Лови сообщения от друзей. Фейковые призы и «лёгкий заработок» — спам.</p><div class="stats" style="margin-top:14px"><div class="stat"><small>Секунды</small><strong id="spamTime">20</strong></div><div class="stat"><small>Очки</small><strong id="spamScore">0</strong></div><div class="stat"><small>Рекорд</small><strong id="spamBest">0</strong></div></div><div class="health"><i id="spamProgress" style="width:100%;background:var(--cyan)"></i></div><div class="overlay" id="spamOverlay"><h3 id="spamTitle">Разгребём личку?</h3><p id="spamSummary" class="muted">Жми плитку «Друг». Каждые три попадания подряд дают бонус.</p><button class="btn primary" id="spamPlay">Играть</button></div><div class="spam-grid" id="spamGrid"></div><p class="note" id="spamStatus" aria-live="polite"></p></div>
 </section>
 </div>
-<p class="status" id="status" role="status"></p>
-<p class="note">Рекорд хранится на этом устройстве.</p>
-</main>
 <script>
 'use strict';
-// После настройки Mini App укажи её ссылку, например https://t.me/my_bot/antispam
-const APP_LINK = 'https://kasstra666-bot.github.io/Vekgame1.github.io/';
-const tg = window.Telegram?.WebApp;
-const insideTelegram = Boolean(tg?.initData);
-if (insideTelegram) { tg.ready(); tg.expand(); }
-const $ = id => document.getElementById(id);
-const DURATION = 20000;
-const junk = [['🎁','Ты выиграл'],['🤖','Спам-бот'],['💸','Лёгкие деньги'],['📢','Рассылка'],['🔗','Жми сюда'],['👑','VIP-доступ'],['🪙','Раздача'],['🚨','Срочно!']];
-const friends = ['💬','👋','🫶','🙌'];
-const tiles = [];
-let playing = false, target = -1, score = 0, best = 0, streak = 0, end = 0, frame = 0;
-try { best = Math.max(0, Number(localStorage.getItem('antispam-best-v1')) || 0); } catch {}
-$('best').textContent = best;
-function label(tile, emoji, text, good) {
-  tile.firstChild.textContent = emoji;
-  tile.lastChild.textContent = text;
-  tile.classList.toggle('good', good);
-}
-for (let i=0;i<9;i++) {
-  const tile = document.createElement('button');
-  tile.type='button'; tile.className='tile'; tile.disabled=true;
-  const emoji = document.createElement('span'); emoji.className='emoji'; emoji.setAttribute('aria-hidden','true');
-  tile.append(emoji,document.createElement('small'));
-  label(tile,'·','—',false);
-  tile.addEventListener('click',()=>hit(i));
-  $('grid').append(tile); tiles.push(tile);
-}
-function tell(text, kind='') { $('status').className='status '+kind; $('status').textContent=text; }
-function board() {
-  const last=target;
-  target=Math.floor(Math.random()*(last<0?9:8));
-  if(last>=0 && target>=last) target++;
-  const pool=[...junk];
-  tiles.forEach((tile,i)=>{
-    if (i===target) label(tile,friends[Math.floor(Math.random()*friends.length)],'Друг',true);
-    else { const [[icon,text]]=pool.splice(Math.floor(Math.random()*pool.length),1); label(tile,icon,text,false); }
-  });
-}
-function hit(i) {
-  if (!playing) return;
-  if (performance.now()>=end) { finish(); return; }
-  if (i===target) {
-    streak++;
-    const bonus=streak%3===0;
-    score+=bonus?3:1;
-    tell(bonus?'Комбо! +3 очка':`+1 · серия ${streak}`,'good');
-    if (insideTelegram) tg.HapticFeedback?.impactOccurred('light');
-  } else {
-    const lost=Math.min(2,score); score-=lost; streak=0;
-    tell(lost?`Спам! −${lost} · серия сброшена`:'Спам! Серия сброшена','bad');
-  }
-  $('score').textContent=score;
-  board();
-}
-function tick(now) {
-  if(!playing) return;
-  const left=Math.max(0,end-now);
-  $('time').textContent=Math.ceil(left/1000);
-  $('progress').style.transform=`scaleX(${left/DURATION})`;
-  if(left===0) finish(); else frame=requestAnimationFrame(tick);
-}
-function start() {
-  if(playing) return;
-  playing=true; score=0; streak=0; target=-1;
-  $('score').textContent=0; $('time').textContent=20;
-  $('progress').style.transform='scaleX(1)';
-  $('overlay').hidden=true; tiles.forEach(t=>t.disabled=false);
-  board(); tell('Лови плитку «Друг»!');
-  end=performance.now()+DURATION;
-  frame=requestAnimationFrame(tick);
-  tiles[0].focus({preventScroll:true});
-}
-function finish() {
-  if(!playing) return;
-  playing=false; cancelAnimationFrame(frame);
-  $('time').textContent=0; $('progress').style.transform='scaleX(0)';
-  const record=score>best;
-  if(record) {
-    best=score; $('best').textContent=best;
-    try { localStorage.setItem('antispam-best-v1',String(best)); } catch {}
-  }
-  tiles.forEach(t=>t.disabled=true);
-  $('title').textContent=record?'Новый рекорд!':'Раунд окончен';
-  $('summary').textContent=`Твой счёт: ${score}. Рекорд: ${best}.`;
-  $('play').textContent='Ещё раунд'; $('share').hidden=false;
-  $('overlay').hidden=false; tell(''); $('play').focus({preventScroll:true});
-}
-$('play').addEventListener('click',start);
-$('share').addEventListener('click',async()=>{
-  const link=APP_LINK || (location.protocol==='https:' ? location.origin+location.pathname : '');
-  const text=`Я набрал ${score} оч. за 20 секунд в «Антиспаме». Побьёшь мой счёт?`;
-  if(insideTelegram && link) {
-    tg.openTelegramLink('https://t.me/share/url?'+new URLSearchParams({url:link,text}));
-    return;
-  }
-  try {
-    if(navigator.share) { await navigator.share({text,...(link?{url:link}:{})}); return; }
-    await navigator.clipboard.writeText(text+(link?'\n'+link:''));
-    tell('Результат скопирован.','good');
-  } catch(err) {
-    if(err?.name!=='AbortError') tell(text);
-  }
-});
-</script>
-</body>
-</html>
+function show(id){document.querySelectorAll('.screen').forEach(function(x){x.classList.toggle('active',x.id===id)});window.scrollTo(0,0);if(id==='rpg')render();}
+function openTab(id){document.querySelectorAll('.tabpane').forEach(function(x){x.classList.toggle('hidden',x.id!==id)});document.querySelectorAll('[data-tab]').forEach(function(x){x.classList.toggle('active',x.dataset.tab===id)});if(id==='bag')renderBag();}
+var places={
+street:{tag:'СЕКТОР 07 · НИЖНИЙ ГОРОД',title:'Неоновые улицы',scene:'🌃',desc:'Дождь смывает рекламу с разбитых витрин. В переулке замечена банда «Пепельные».',enemy:'Уличный головорез',power:9,xp:12,credits:9},
+lab:{tag:'ЗОНА 12 · БИОЛАБОРАТОРИЯ',title:'Комплекс «Эдем»',scene:'🧬',desc:'Заброшенная лаборатория корпорации. Внутри бродят экспериментальные дроны.',enemy:'Сторожевой дрон',power:15,xp:20,credits:15},
+dock:{tag:'ПОРТ · ДОК 9',title:'Док девять',scene:'⚓',desc:'Контрабандисты охраняют контейнер с военными имплантами. Здесь опасно.',enemy:'Наёмник синдиката',power:22,xp:30,credits:22}
+};
+var items=[
+{id:'knife',name:'Моноклинок',type:'weapon',slot:'Оружие',icon:'🗡️',power:5,price:0,rarity:'Обычный'},
+{id:'jacket',name:'Куртка рейдера',type:'armor',slot:'Бронежилет',icon:'🦺',def:3,price:0,rarity:'Обычный'},
+{id:'helmet',name:'Шлем «Призрак»',type:'helmet',slot:'Шлем',icon:'🪖',def:2,price:28,rarity:'Редкий'},
+{id:'pants',name:'Тактические штаны',type:'pants',slot:'Штаны',icon:'👖',def:1,price:18,rarity:'Обычный'},
+{id:'boots',name:'Маг-ботинки',type:'boots',slot:'Обувь',icon:'🥾',def:2,price:24,rarity:'Редкий'},
+{id:'pack',name:'Рюкзак «Муравей»',type:'pack',slot:'Рюкзак',icon:'🎒',def:1,price:20,rarity:'Обычный'},
+{id:'katana',name:'Катана «Импульс»',type:'weapon',slot:'Оружие',icon:'⚔️',power:10,price:65,rarity:'Эпический'},
+{id:'med',name:'Наностим',type:'consumable',slot:'Расходник',icon:'🧪',heal:35,price:12,rarity:'Обычный'}
+];
+var state={name:'Новый агент',face:'🧑🏻‍🚀',color:'#53f5e5',level:1,xp:0,hp:100,maxHp:100,credits:40,place:'street',bag:['knife','jacket'],equipped:{weapon:'knife',armor:'jacket'},won:0};
+try{var saved=JSON.parse(localStorage.getItem('neon-district-save-v1')||'null');if(saved)state=Object.assign(state,saved)}catch(e){}
+function persist(){try{localStorage.setItem('neon-district-save-v1',JSON.stringify(state))}catch(e){}}
+function item(id){return items.find(function(x){return x.id===id})}
+function totals(){var p=0,d=0;Object.keys(state.equipped).forEach(function(k){var it=item(state.equipped[k]);if(it){p+=it.power||0;d+=it.def||0}});return{power:p,def:d}}
+function log(t){document.getElementById('log').textContent=t}
+function render(){var t=totals(),p=places[state.place];document.getElementById('level').textContent=state.level;document.getElementById('hp').textContent=state.hp+'/'+state.maxHp;document.getElementById('credits').textContent=state.credits+' ¢';document.getElementById('heroName').textContent=state.name;document.getElementById('heroMeta').textContent='Уровень '+state.level+' · Атака '+(8+t.power)+' · Защита '+t.def;document.getElementById('avatarFace').textContent=state.face;document.querySelector('.avatar').style.setProperty('--unused','');document.querySelector('.avatar .glow').style.background=state.color;document.getElementById('avatarFace').style.filter='drop-shadow(0 0 14px '+state.color+'88)';document.getElementById('districtTag').textContent=p.tag;document.getElementById('placeTitle').textContent=p.title;document.getElementById('scene').textContent=p.scene;document.getElementById('placeDesc').textContent=p.desc;document.querySelectorAll('[data-place]').forEach(function(b){b.classList.toggle('selected',b.dataset.place===state.place)});var slots=['helmet','armor','weapon','pants','boots','pack'];var names={helmet:'Шлем',armor:'Бронежилет',weapon:'Оружие',pants:'Штаны',boots:'Обувь',pack:'Рюкзак'};document.getElementById('slots').innerHTML=slots.map(function(s){var it=item(state.equipped[s]);return '<div class="slot"><small>'+names[s]+'</small><b>'+(it?it.icon+' '+it.name:'Пусто')+'</b></div>'}).join('');document.getElementById('nameInput').value=state.name;document.getElementById('faceInput').value=state.face;document.getElementById('colorInput').value=state.color;renderBag();renderShop();persist()}
+function renderBag(){var el=document.getElementById('bagItems');if(!el)return;el.innerHTML=state.bag.map(function(id){var it=item(id);if(!it)return '';var equipped=Object.keys(state.equipped).some(function(k){return state.equipped[k]===id});var action=it.type==='consumable'?'Использовать':'Надеть';return '<div class="item"><div><b>'+it.icon+' '+it.name+'</b><small>'+it.rarity+' · '+(it.power?'+'+it.power+' атака':it.def?'+'+it.def+' защита':'Лечение '+it.heal)+'</small></div><button data-use="'+id+'" '+(equipped?'disabled':'')+'>'+(equipped?'Надето':action)+'</button></div>'}).join('')||'<p class="note">Рюкзак пуст. Загляни в магазин.</p>';el.querySelectorAll('[data-use]').forEach(function(b){b.onclick=function(){useItem(b.dataset.use)}})}
+function renderShop(){document.getElementById('shop').innerHTML=items.filter(function(it){return it.price>0}).map(function(it){var owned=state.bag.includes(it.id);return '<div class="item"><div><b>'+it.icon+' '+it.name+'</b><small>'+it.rarity+' · '+(it.power?'Атака +'+it.power:it.def?'Защита +'+it.def:'Лечение '+it.heal)+' · '+it.price+' ¢</small></div><button data-buy="'+it.id+'" '+(owned||state.credits<it.price?'disabled':'')+'>'+(owned?'Есть': 'Купить')+'</button></div>'}).join('');document.querySelectorAll('[data-buy]').forEach(function(b){b.onclick=function(){buy(b.dataset.buy)}})}
+function buy(id){var it=item(id);if(!it||state.bag.includes(id)||state.credits<it.price)return;state.credits-=it.price;state.bag.push(id);log('Покупка завершена: '+it.name+'. Предмет добавлен в рюкзак.');render()}
+function useItem(id){var it=item(id);if(!it||!state.bag.includes(id))return;if(it.type==='consumable'){if(state.hp===state.maxHp){log('Здоровье уже полное.');return}state.hp=Math.min(state.maxHp,state.hp+it.heal);state.bag=state.bag.filter(function(x){return x!==id});log('Наностим восстановил '+it.heal+' HP.')}else{state.equipped[it.type]=id;log('Экипировано: '+it.name+'.')}render()}
+function gainXp(n){state.xp+=n;while(state.xp>=state.level*35){state.xp-=state.level*35;state.level++;state.maxHp+=12;state.hp=state.maxHp;log('Новый уровень! Теперь уровень '+state.level+'. Здоровье восстановлено.')} }
+function encounter(){var p=places[state.place],t=totals();var enemyHp=24+p.power*2;var playerHit=8+t.power+state.level*2;var enemyHit=Math.max(2,p.power-t.def);enemyHp-=playerHit;if(enemyHp<=0){state.credits+=p.credits;gainXp(p.xp);state.won++;log('Победа! '+p.enemy+' нейтрализован. +'+p.xp+' XP и +'+p.credits+' кредитов.');render();return}state.hp=Math.max(0,state.hp-enemyHit);if(state.hp===0){state.hp=Math.ceil(state.maxHp*.4);state.credits=Math.max(0,state.credits-8);log('Ты потерял сознание. Медики вернули тебя в строй, но забрали 8 ¢.')}else{log('Ты нанёс '+playerHit+' урона. '+p.enemy+' ответил на '+enemyHit+'. Враг отступил в тень.')}render()}
+document.querySelectorAll('[data-place]').forEach(function(b){b.onclick=function(){state.place=b.dataset.place;var p=places[state.place];log('Ты прибыл: '+p.title+'. Осмотрись и будь осторожен.');render()}});
+document.getElementById('explore').onclick=function(){var p=places[state.place];if(Math.random()<.48){var found=state.place==='dock'?'katana':state.place==='lab'?'med':'pants';if(!state.bag.includes(found)){state.bag.push(found);log('Найден тайник! Получен предмет: '+item(found).name+'.');}else{state.credits+=8;log('В тайнике 8 кредитов.');}}else{state.credits+=p.credits;log('Ты обыскал район и нашёл '+p.credits+' кредитов.');}render()};
+document.getElementById('fight').onclick=encounter;
+document.getElementById('rest').onclick=function(){if(state.credits<10){log('Не хватает кредитов на восстановление.');return}state.credits-=10;state.hp=state.maxHp;log('Медкапсула восстановила здоровье до '+state.maxHp+' HP.');render()};
+document.getElementById('saveCharacter').onclick=function(){state.name=document.getElementById('nameInput').value.trim()||'Новый агент';state.face=document.getElementById('faceInput').value;state.color=document.getElementById('colorInput').value;log('Внешность сохранена. Новый образ готов к вылазке.');render();openTab('gear')};
+render();
+/* AntiSpam mini-game */
+(function(){var $=function(id){return document.getElementById(id)},junk=[['🎁','Ты выиграл'],['🤖','Спам-бот'],['💸','Лёгкие деньги'],['📢','Рассылка'],['🔗','Жми сюда'],['👑','VIP-доступ'],['🪙','Раздача'],['🚨','Срочно!']],friends=['💬','👋','🫶','🙌'],tiles=[],playing=false,target=-1,score=0,best=0,streak=0,end=0,frame=0,duration=20000;try{best=Number(localStorage.getItem('antispam-best-v1'))||0}catch(e){}$('spamBest').textContent=best;
+function label(tile,emoji,text,good){tile.firstChild.textContent=emoji;tile.lastChild.textContent=text;tile.classList.toggle('good',good)}
+for(var i=0;i<9;i++){var tile=document.createElement('button');tile.type='button';tile.className='spam-tile';tile.disabled=true;var em=document.createElement('span'),sm=document.createElement('small');tile.append(em,sm);label(tile,'·','—',false);(function(n){tile.onclick=function(){hit(n)}})(i);$('spamGrid').append(tile);tiles.push(tile)}
+function tell(s){$('spamStatus').textContent=s}
+function board(){var last=target;target=Math.floor(Math.random()*(last<0?9:8));if(last>=0&&target>=last)target++;var pool=junk.slice();tiles.forEach(function(tile,i){if(i===target)label(tile,friends[Math.floor(Math.random()*friends.length)],'Друг',true);else{var x=pool.splice(Math.floor(Math.random()*pool.length),1)[0];label(tile,x[0],x[1],false)}})}
+function hit(i){if(!playing)return;if(performance.now()>=end){finish();return}if(i===target){streak++;score+=streak%3===0?3:1;tell(streak%3===0?'Комбо! +3 очка':'+1 · серия '+streak)}else{var lost=Math.min(2,score);score-=lost;streak=0;tell('Спам! −'+lost+' · серия сброшена')}$('spamScore').textContent=score;board()}
+function tick(now){if(!playing)return;var left=Math.max(0,end-now);$('spamTime').textContent=Math.ceil(left/1000);$('spamProgress').style.width=(left/duration*100)+'%';if(left===0)finish();else frame=requestAnimationFrame(tick)}
+function start(){if(playing)return;playing=true;score=0;streak=0;target=-1;$('spamScore').textContent='0';$('spamTime').textContent='20';$('spamOverlay').classList.add('hidden');tiles.forEach(function(t){t.disabled=false});board();tell('Лови плитку «Друг»!');end=performance.now()+duration;frame=requestAnimationFrame(tick)}
+function finish(){if(!playing)return;playing=false;cancelAnimationFrame(frame);$('spamTime').textContent='0';$('spamProgress').style.width='0%';var record=score>best;if(record){best=score;$('spamBest').textContent=best;try{localStorage.setItem('antispam-best-v1',String(best))}catch(e){}}tiles.forEach(function(t){t.disabled=true});$('spamTitle').textContent=record?'Новый рекорд!':'Раунд окончен';$('spamSummary').textContent='Твой счёт: '+score+'. Рекорд: '+best+'.';$('spamPlay').textContent='Ещё раунд';$('spamOverlay').classList.remove('hidden');tell('')}
+$('spamPlay').onclick=start;board();
+})();
+</script></body></html>
